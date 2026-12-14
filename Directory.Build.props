@@ -1,0 +1,31 @@
+<!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <RepoRoot>$(MSBuildThisFileDirectory)</RepoRoot>
+    <!-- The engine: the core/ submodule (PdfViewer-NT.Core). -->
+    <PdfViewerCoreRoot>$(MSBuildThisFileDirectory)core/</PdfViewerCoreRoot>
+    <!-- The MAUI-NT package: the newest one, from the local feed or GitHub Packages (NuGet.config). -->
+    <MauiNtVersion Condition="'$(MauiNtVersion)' == ''">*-*</MauiNtVersion>
+    <Version>1.0.0-preview.1</Version>
+    <Authors>Gianluca Pivato, Ice Tea Group</Authors>
+    <Company>Ice Tea Group LLC</Company>
+    <Copyright>Copyright (c) Ice Tea Group LLC</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <!-- The package points to IceTeaGroup (github.com/IceTeaGroup), like the other viewer packages: the project and
+         repository URLs, and the images and links of the package readme (core/build/PdfViewer.PackageReadme.targets
+         makes its relative paths absolute). -->
+    <PackageRepositoryOwner Condition="'$(PackageRepositoryOwner)' == ''">IceTeaGroup</PackageRepositoryOwner>
+    <PackageRepositoryName>MAUI-NT.PdfViewer</PackageRepositoryName>
+    <PackageProjectUrl>https://github.com/$(PackageRepositoryOwner)/$(PackageRepositoryName)</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/$(PackageRepositoryOwner)/$(PackageRepositoryName)</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>pdf;pdf-viewer;pdfium;maui;maui-nt;annotations;forms;redaction;cross-platform;android;ios</PackageTags>
+    <PackageIcon>package-icon.png</PackageIcon>
+  </PropertyGroup>
+  <!-- The PDFium version (PdfiumVersion), shared with the engine. -->
+  <Import Project="$(PdfViewerCoreRoot)build/PdfViewer.Pdfium.props" />
+</Project>

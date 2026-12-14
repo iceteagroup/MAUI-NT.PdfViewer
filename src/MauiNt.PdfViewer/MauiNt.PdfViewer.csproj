@@ -1,0 +1,45 @@
+<!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The PDF viewer control of MAUI NT: PdfViewer (bar, tool rows, sidebar with thumbnails, outline and attachments,
+    search and comments panels) and PdfPageView (the pages), on PdfViewer.Core (PDFium). Drawn with
+    Microsoft.Maui.Graphics like every MAUI NT control, so it runs wherever MAUI NT runs: Linux, Windows, macOS,
+    Android, iOS.
+  -->
+  <PropertyGroup>
+    <!-- The target frameworks of MAUI NT's libraries. -->
+    <TargetFrameworks>net11.0;net10.0</TargetFrameworks>
+    <RootNamespace>MauiNt.PdfViewer</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- MAUI NT (MAUI, the drawn handlers, the host); applications reference it too. -->
+    <PackageReference Include="MAUI-NT" Version="$(MauiNtVersion)" />
+    <!-- The engine, from the core/ submodule; the package carries PdfViewer.Core.dll. -->
+    <ProjectReference Include="$(PdfViewerCoreRoot)src/PdfViewer.Core/PdfViewer.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The demo's snapshot run checks the drawn bars and panels. -->
+    <InternalsVisibleTo Include="PdfViewerDemo" />
+  </ItemGroup>
+
+  <!--
+    The package: MauiNt.PdfViewer.nuspec (the control, PdfViewer.Core.dll, a PDFium dependency group per platform, the
+    iOS build files). The description, readme (README.md next to this file) and icon are here and in
+    Directory.Build.props.
+  -->
+  <PropertyGroup>
+    <Description>A PDF viewer control for MAUI-NT on PDFium: toolbar with modes, thumbnails, outline, attachments, comments, search, form filling, annotations, signatures and redaction. Linux, Windows, macOS, Android and iOS.</Description>
+    <!-- The MAUI-NT dependency of the package: the lowest version, floating to newer ones. -->
+    <MauiNtPackageVersion Condition="'$(MauiNtPackageVersion)' == ''">0.1.0-ci.1</MauiNtPackageVersion>
+    <NuspecFile>MauiNt.PdfViewer.nuspec</NuspecFile>
+    <NuspecProperties>version=$(Version);config=$(Configuration);pdfium=$(PdfiumVersion);mauint=$(MauiNtPackageVersion);authors=$(Authors);description=$(Description);copyright=$(Copyright);projectUrl=$(PackageProjectUrl);repositoryUrl=$(RepositoryUrl);tags=$(PackageTags.Replace(';', ' '))</NuspecProperties>
+    <!-- NU5128: lib/ serves every platform; the Android and iOS groups only choose the PDFium package. -->
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+  </PropertyGroup>
+  <!-- The package readme: README.md with its relative paths made absolute (IceTeaGroup). -->
+  <Import Project="$(PdfViewerCoreRoot)build/PdfViewer.PackageReadme.targets" />
+</Project>

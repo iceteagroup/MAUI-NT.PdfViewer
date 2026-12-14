@@ -1,0 +1,14 @@
+<!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
+<Solution>
+  <!-- The engine: the core/ submodule (PdfViewer-NT.Core). -->
+  <Folder Name="/core/">
+    <Project Path="core/src/PdfViewer.Core/PdfViewer.Core.csproj" />
+    <Project Path="core/tests/PdfViewer.Tests/PdfViewer.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/MauiNt.PdfViewer/MauiNt.PdfViewer.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/PdfViewerDemo/PdfViewerDemo.csproj" />
+  </Folder>
+</Solution>

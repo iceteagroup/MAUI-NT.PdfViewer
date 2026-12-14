@@ -1,0 +1,24 @@
+<!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The MAUI NT PDF viewer in a window: dotnet run [file.pdf]. Without a file it opens core/samples/files/sample.pdf.
+    PDFVIEWER_SNAPSHOTS=<folder> (with MAUINT_PLATFORM=headless: no display) drives the viewer (sidebar panels, search,
+    form filling, editing tools, redaction, the phone layout), saves a PNG per step to the folder and exits with 0 when
+    every step showed what it should (tools/snapshot.sh).
+  -->
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PdfViewerDemo</RootNamespace>
+    <ApplicationTitle>PDF Viewer</ApplicationTitle>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MAUI-NT" Version="$(MauiNtVersion)" />
+    <ProjectReference Include="../../src/MauiNt.PdfViewer/MauiNt.PdfViewer.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="$(PdfViewerCoreRoot)samples/files/sample.pdf" Link="sample.pdf" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

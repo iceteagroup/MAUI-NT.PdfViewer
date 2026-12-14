@@ -1,0 +1,5 @@
+<!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
+<Project>
+  <!-- PDFium for the Android and iOS demos (the desktop builds come with PdfViewer.Core). -->
+  <Import Project="$(PdfViewerCoreRoot)build/PdfViewer.Pdfium.targets" />
+</Project>
