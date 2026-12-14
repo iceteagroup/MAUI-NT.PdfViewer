@@ -1,6 +1,6 @@
 # MauiNt.PdfViewer
 
-**A modern PDF viewer and editor control for [MAUI-NT](https://github.com/lucapivato/MAUI-NT): one MAUI control,
+**A modern PDF viewer and editor control for [MAUI-NT](https://github.com/iceteagroup/MAUI-NT): one MAUI control,
 drawn the same on every platform of MAUI NT, built on Google's PDFium.**
 
 ![The PDF viewer with the comments panel](../../docs/images/package-hero.png)
@@ -70,9 +70,9 @@ in the page's or the application's resources overrides the theme's.
 ## Learn more
 
 - [Documentation and samples](../../README.md): configuration, the API, the engine, the demo
-- [MAUI-NT](https://github.com/lucapivato/MAUI-NT): MAUI on every platform, drawn
-- The same viewer for WPF-NT and WinForms-NT: [WpfNt.PdfViewer](https://github.com/IceTeaGroup/WPF-NT.PdfViewer),
-  [WinFormsNT.PdfViewer](https://github.com/IceTeaGroup/WinForms-NT.PdfViewer)
+- [MAUI-NT](https://github.com/iceteagroup/MAUI-NT): MAUI on every platform, drawn
+- The same viewer for WPF-NT and WinForms-NT: [WpfNt.PdfViewer](https://github.com/iceteagroup/WPF-NT.PdfViewer),
+  [WinFormsNT.PdfViewer](https://github.com/iceteagroup/WinForms-NT.PdfViewer)
 - The engine underneath comes with the package (`PdfViewer.Core.dll`, the `PdfEngine` namespace) and works without the
   control too: load, render, extract text, fill forms, annotate, redact and save. Its source:
-  [PdfViewer-NT.Core](https://github.com/IceTeaGroup/PdfViewer-NT.Core)
+  [PdfViewer-NT.Core](https://github.com/iceteagroup/PdfViewer-NT.Core)
