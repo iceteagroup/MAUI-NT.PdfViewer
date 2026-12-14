@@ -1,10 +1,10 @@
 # MAUI-NT.PdfViewer
 
-A PDF viewer control for [MAUI NT](https://github.com/lucapivato/MAUI-NT) (.NET MAUI on every platform, every control
+A PDF viewer control for [MAUI-NT](https://github.com/iceteagroup/MAUI-NT) (.NET MAUI on every platform, every control
 drawn), built on [PDFium](https://pdfium.googlesource.com/pdfium/) through the bblanchon.PDFium packages. It is the same
-viewer as [WPF-NT.PdfViewer](https://github.com/IceTeaGroup/WPF-NT.PdfViewer) and
-[WinForms-NT.PdfViewer](https://github.com/IceTeaGroup/WinForms-NT.PdfViewer): all three share the engine,
-PdfViewer.Core, from [PdfViewer-NT.Core](https://github.com/IceTeaGroup/PdfViewer-NT.Core) (the core/ submodule), and the
+viewer as [WPF-NT.PdfViewer](https://github.com/iceteagroup/WPF-NT.PdfViewer) and
+[WinForms-NT.PdfViewer](https://github.com/iceteagroup/WinForms-NT.PdfViewer): all three share the engine,
+PdfViewer.Core, from [PdfViewer-NT.Core](https://github.com/iceteagroup/PdfViewer-NT.Core) (the core/ submodule), and the
 same toolbar options, theme, icons and texts.
 
 ![The viewer with the comments panel](docs/images/package-hero.png)
@@ -133,14 +133,14 @@ PdfPage.GetText, PdfPage.AddMarkup, PdfPage.Redact, PdfDocument.Save...
 
 The library references the MAUI-NT package (`MauiNtVersion`, default the newest). NuGet.config takes it from the local
 feed of a MAUI NT checkout next to this one (../MAUI-NT/artifacts/packages/NT); add GitHub Packages
-(`https://nuget.pkg.github.com/lucapivato/index.json`) to use a published version.
+(`https://nuget.pkg.github.com/iceteagroup/index.json`) to use a published version.
 
 ```bash
-git clone https://github.com/lucapivato/MAUI-NT
+git clone https://github.com/iceteagroup/MAUI-NT
 (cd MAUI-NT && dotnet build src/Controls/src/Build.Tasks/Controls.Build.Tasks.csproj -c Release \
   && dotnet build samples/MauiNtGallery -c Release && dotnet build src/NT/Platform/MauiNt.Platform.Browser -c Release \
   && eng/NT/sdk/pack-sdk.sh --version 0.0.0-local.1 --no-android --no-ios)
-git clone --recursive https://github.com/lucapivato/MAUI-NT.PdfViewer
+git clone --recursive https://github.com/iceteagroup/MAUI-NT.PdfViewer
 cd MAUI-NT.PdfViewer
 dotnet test core/tests/PdfViewer.Tests        # the engine and the view controller (34 tests)
 tools/snapshot.sh                             # the demo, headless: drives the viewer, checks, writes PNGs
@@ -152,7 +152,7 @@ The engine is the core/ submodule: clone with --recursive, or run git submodule 
 To move to the latest engine: git submodule update --remote core, then commit core.
 
 PDFium comes from bblanchon.PDFium.Win32, .Linux and .macOS for desktop applications, bblanchon.PDFium.Android and
-bblanchon.PDFium.iOS for mobile ones. The package carries the control and PdfViewer.Core.dll for .NET 11 and .NET 10, and
+bblanchon.PDFium.iOS for mobile ones. The package carries the control and PdfViewer.Core.dll for each .NET version it targets, and
 has a dependency group per platform, so that each application gets the PDFium build of its platform; in iOS
 applications its build files embed the PDFium framework.
 
@@ -162,7 +162,7 @@ MAUI-NT.PdfViewer.slnx holds the library, the engine and its tests, and the demo
 
 | Path | |
 |---|---|
-| core | The engine, the [PdfViewer-NT.Core](https://github.com/IceTeaGroup/PdfViewer-NT.Core) submodule (shared with the WPF and WinForms viewers) |
+| core | The engine, the [PdfViewer-NT.Core](https://github.com/iceteagroup/PdfViewer-NT.Core) submodule (shared with the WPF and WinForms viewers) |
 | src/MauiNt.PdfViewer | The control: PdfViewer (its chrome in PdfViewer.Chrome.cs), PdfPageView, the sidebar, the search and comments panels, the page navigator, the dialogs |
 | src/MauiNt.PdfViewer/Chrome | The drawn chrome: bars and their items, the zoom slider, lists, the text field, the painter |
 | samples/PdfViewerDemo | A window with the viewer; PDFVIEWER_SNAPSHOTS=&lt;folder&gt; with MAUINT_PLATFORM=headless runs the checks |
@@ -181,26 +181,30 @@ untested. Digital (certificate) signatures are planned, not done.
 
 This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
 
-## License
-
-MIT, Copyright (c) Ice Tea Group LLC: see [LICENSE.txt](LICENSE.txt). PDFium (BSD-3-Clause and Apache-2.0) and the
-bblanchon.PDFium packages (Apache-2.0): see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-
 ## The NT family
 
 | Project | What it is | Website | Source |
 |---|---|---|---|
-| SystemDrawing-NT | System.Drawing, fully managed: the drawing engine under the others | [system-drawing.org](https://system-drawing.org) | [iceteagrouplab/System.Drawing.Managed](https://github.com/iceteagrouplab/System.Drawing.Managed) |
+| SystemDrawing-NT | System.Drawing, fully managed: the drawing engine under the other three | [system-drawing.org](https://system-drawing.org) | [iceteagrouplab/System.Drawing.Managed](https://github.com/iceteagrouplab/System.Drawing.Managed) |
 | WinForms-NT | Windows Forms on every platform | [winforms-nt.org](https://winforms-nt.org) | [iceteagroup/WinForms-NT](https://github.com/iceteagroup/WinForms-NT) |
 | WPF-NT | WPF on every platform | [wpf-nt.org](https://wpf-nt.org) | [iceteagroup/WPF-NT](https://github.com/iceteagroup/WPF-NT) |
-| MAUI-NT | .NET MAUI on every platform, every control drawn | [maui-nt.org](https://maui-nt.org) | [lucapivato/MAUI-NT](https://github.com/lucapivato/MAUI-NT) |
+| MAUI-NT | .NET MAUI on every platform, every control drawn | [maui-nt.org](https://maui-nt.org) | [iceteagroup/MAUI-NT](https://github.com/iceteagroup/MAUI-NT) |
 
-The PDF viewers: [WinForms-NT.PdfViewer](https://github.com/iceteagroup/WinForms-NT.PdfViewer),
-[WPF-NT.PdfViewer](https://github.com/iceteagroup/WPF-NT.PdfViewer) and MAUI-NT.PdfViewer.
+Tools for each framework:
+
+| | WinForms-NT | WPF-NT | MAUI-NT |
+|---|---|---|---|
+| Visual designer | [WinForms-NT-Designer](https://github.com/iceteagroup/WinForms-NT-Designer) | [WPF-NT-Designer](https://github.com/iceteagroup/WPF-NT-Designer) | [MAUI-NT-Designer](https://github.com/iceteagroup/MAUI-NT-Designer) |
+| PDF viewer | [WinForms-NT.PdfViewer](https://github.com/iceteagroup/WinForms-NT.PdfViewer) | [WPF-NT.PdfViewer](https://github.com/iceteagroup/WPF-NT.PdfViewer) | **MAUI-NT.PdfViewer** (this repository) |
+
+Benchmarks of the drawing engine: [SDM-Benchmarks](https://github.com/iceteagroup/SDM-Benchmarks).
 
 ## Authors
 
 Created by **Gianluca Pivato** ([Ice Tea Group](https://iceteagroup.com)), developed together with **Claude**
 (Anthropic's AI model). See [AUTHORS.md](AUTHORS.md).
 
-Copyright (c) Ice Tea Group LLC. MIT license ([LICENSE.txt](LICENSE.txt)).
+## License
+
+MIT, Copyright (c) Ice Tea Group LLC: see [LICENSE.txt](LICENSE.txt). PDFium (BSD-3-Clause and Apache-2.0) and the
+bblanchon.PDFium packages (Apache-2.0): see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
