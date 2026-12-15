@@ -12,11 +12,14 @@
 # IceTeaGroup.MAUI-NT must be on nuget.org first (MAUI-NT's publish.yml with "nuget.org").
 # The core/ submodule (PdfViewer-NT.Core) is public: the checkout needs no token.
 #
-# Runs only by hand (Actions > Publish > Run workflow); nothing starts it on a push. "Pack only" builds and uploads the
-# package as an artifact without pushing it.
+# Runs by hand (Actions > Publish > Run workflow) or on a pushed version tag; branch pushes start nothing. A tag push
+# (v1.0.0-preview.2) packs and pushes that version (1.0.0-preview.2) against the newest framework package on nuget.org,
+# so a release is one tag push. "Pack only" (manual runs) builds and uploads the package as an artifact without pushing it.
 name: Publish
 
 on:
+  push:
+    tags: ['v*']
   workflow_dispatch:
     inputs:
       version:
@@ -59,13 +62,16 @@ jobs:
           global-json-file: global.json
           dotnet-version: 10.0.x
 
+      # A tag push has no inputs: the version is the tag without its leading v. Later steps read it from GITHUB_ENV.
       - name: Check the version
         env:
-          VERSION: ${{ inputs.version }}
+          VERSION: ${{ github.event_name == 'push' && github.ref_name || inputs.version }}
         run: |
+          VERSION="${VERSION#v}"
           if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
             echo "::error::version must be SemVer (e.g. 1.0.0 or 1.0.0-preview.2)"; exit 1
           fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
       - name: MAUI-NT version
         id: dep
@@ -104,7 +110,6 @@ jobs:
 
       - name: Pack IceTeaGroup.MAUI-NT.PdfViewer
         env:
-          VERSION: ${{ inputs.version }}
           MAUINT: ${{ steps.dep.outputs.version }}
         run: |
           dotnet pack src/MauiNt.PdfViewer -c Release -nologo -o artifacts/packages \
@@ -125,6 +130,7 @@ jobs:
   push:
     name: Push to nuget.org
     needs: pack
+    # A tag push has no inputs: inputs.pack-only is null there, so !inputs.pack-only is true and the tag pushes.
     if: ${{ !inputs.pack-only }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
