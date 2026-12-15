@@ -94,19 +94,6 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "MAUI-NT $version"
 
-      # nuget.org only: NuGet.config's local source is the sibling checkout of local development, absent here.
-      - name: NuGet sources (nuget.org)
-        run: |
-          cat > NuGet.config <<'EOF'
-          <?xml version="1.0" encoding="utf-8"?>
-          <configuration>
-            <packageSources>
-              <clear />
-              <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
-            </packageSources>
-          </configuration>
-          EOF
-
       - name: Pack IceTeaGroup.MAUI-NT.PdfViewer
         env:
           MAUINT: ${{ steps.dep.outputs.version }}

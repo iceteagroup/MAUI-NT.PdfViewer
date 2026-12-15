@@ -131,18 +131,13 @@ PdfPage.GetText, PdfPage.AddMarkup, PdfPage.Redact, PdfDocument.Save...
 
 ## Building
 
-The library references the IceTeaGroup.MAUI-NT package (`MauiNtVersion`, default the newest). NuGet.config takes it from the local
-feed of a MAUI NT checkout next to this one (../MAUI-NT/artifacts/packages/NT); to use a release from nuget.org instead, add `IceTeaGroup.MAUI-NT` to the nuget.org
-mapping in NuGet.config.
+The library references the IceTeaGroup.MAUI-NT package from nuget.org (`MauiNtVersion`, default the newest; NuGet.config
+has nuget.org only).
 
 The packages are published under the IceTeaGroup.* prefix on nuget.org: this control is IceTeaGroup.MAUI-NT.PdfViewer
 (formerly MauiNt.PdfViewer) and depends on IceTeaGroup.MAUI-NT (formerly MAUI-NT).
 
 ```bash
-git clone https://github.com/iceteagroup/MAUI-NT
-(cd MAUI-NT && dotnet build src/Controls/src/Build.Tasks/Controls.Build.Tasks.csproj -c Release \
-  && dotnet build samples/MauiNtGallery -c Release && dotnet build src/NT/Platform/MauiNt.Platform.Browser -c Release \
-  && eng/NT/sdk/pack-sdk.sh --version 0.0.0-local.1 --no-android --no-ios)
 git clone --recursive https://github.com/iceteagroup/MAUI-NT.PdfViewer
 cd MAUI-NT.PdfViewer
 dotnet test core/tests/PdfViewer.Tests        # the engine and the view controller (34 tests)
