@@ -132,8 +132,8 @@ PdfPage.GetText, PdfPage.AddMarkup, PdfPage.Redact, PdfDocument.Save...
 ## Building
 
 The library references the MAUI-NT package (`MauiNtVersion`, default the newest). NuGet.config takes it from the local
-feed of a MAUI NT checkout next to this one (../MAUI-NT/artifacts/packages/NT); add GitHub Packages
-(`https://nuget.pkg.github.com/iceteagroup/index.json`) to use a published version.
+feed of a MAUI NT checkout next to this one (../MAUI-NT/artifacts/packages/NT); to use a release from nuget.org instead, add `MAUI-NT` to the nuget.org
+mapping in NuGet.config.
 
 ```bash
 git clone https://github.com/iceteagroup/MAUI-NT

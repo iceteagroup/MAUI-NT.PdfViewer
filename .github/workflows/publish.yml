@@ -1,0 +1,154 @@
+# Copyright (c) Ice Tea Group LLC.
+# Licensed under the MIT license.
+#
+# Publish: packs MauiNt.PdfViewer (src/MauiNt.PdfViewer, MauiNt.PdfViewer.nuspec) and pushes it to nuget.org with trusted
+# publishing: no API key, the NuGet/login action trades the run's OIDC token for a short-lived key. nuget.org's trusted
+# publishing policy for this repository names this workflow file (publish.yml) and the environment "nuget"; the
+# repository variable NUGET_USER is the nuget.org user that created the policy (its owner is the organization).
+# Every NT repository publishes to nuget.org from a publish.yml of this shape.
+#
+# The build uses the MAUI-NT package from nuget.org: the maui-nt-version input, else the newest MAUI-NT on nuget.org,
+# prereleases and unlisted versions included. The package depends on that exact version as its lowest MAUI-NT, so
+# MAUI-NT must be on nuget.org first (MAUI-NT's publish.yml with "nuget.org").
+# The core/ submodule (PdfViewer-NT.Core) is public: the checkout needs no token.
+#
+# Runs only by hand (Actions > Publish > Run workflow); nothing starts it on a push. "Pack only" builds and uploads the
+# package as an artifact without pushing it.
+name: Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Package version (e.g. 1.0.0 or 1.0.0-preview.2)
+        type: string
+        required: true
+      maui-nt-version:
+        description: MAUI-NT version to build against (empty for the newest on nuget.org)
+        type: string
+        default: ''
+      pack-only:
+        description: Pack only (upload the package as an artifact, push nothing)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+env:
+  DOTNET_NOLOGO: 1
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+
+jobs:
+  pack:
+    name: Pack
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      # The library targets net11.0 and net10.0 (global.json: the .NET 11 SDK).
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+          dotnet-version: 10.0.x
+
+      - name: Check the version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::version must be SemVer (e.g. 1.0.0 or 1.0.0-preview.2)"; exit 1
+          fi
+
+      - name: MAUI-NT version
+        id: dep
+        env:
+          REQUESTED: ${{ inputs.maui-nt-version }}
+        run: |
+          status="$(curl -sS -o "$RUNNER_TEMP/maui-nt.json" -w '%{http_code}' https://api.nuget.org/v3-flatcontainer/maui-nt/index.json || true)"
+          if [ "$status" != 200 ]; then
+            echo "::error::nuget.org has no MAUI-NT package (HTTP $status): publish one with MAUI-NT's publish workflow first"; exit 1
+          fi
+          versions="$(python3 -c 'import json, sys
+          def key(v):
+              core, _, pre = v.partition("-")
+              ids = [(0, int(x), "") if x.isdigit() else (1, 0, x) for x in pre.split(".")] if pre else []
+              return ([int(x) for x in core.split(".")], 0 if pre else 1, ids)
+          print("\n".join(sorted(json.load(open(sys.argv[1]))["versions"], key=key)))' "$RUNNER_TEMP/maui-nt.json")"
+          version="${REQUESTED:-$(echo "$versions" | tail -1)}"
+          if ! echo "$versions" | grep -qixF "$version"; then
+            echo "::error::nuget.org has no MAUI-NT $version"; exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "MAUI-NT $version"
+
+      # nuget.org only: NuGet.config's local source is the sibling checkout of local development, absent here.
+      - name: NuGet sources (nuget.org)
+        run: |
+          cat > NuGet.config <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <configuration>
+            <packageSources>
+              <clear />
+              <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+            </packageSources>
+          </configuration>
+          EOF
+
+      - name: Pack MauiNt.PdfViewer
+        env:
+          VERSION: ${{ inputs.version }}
+          MAUINT: ${{ steps.dep.outputs.version }}
+        run: |
+          dotnet pack src/MauiNt.PdfViewer -c Release -nologo -o artifacts/packages \
+            -p:Version="$VERSION" -p:MauiNtVersion="$MAUINT" -p:MauiNtPackageVersion="$MAUINT"
+          ls -l artifacts/packages
+          {
+            echo "### MauiNt.PdfViewer $VERSION"
+            echo "Built against MAUI-NT $MAUINT from $GITHUB_SHA."
+            ls artifacts/packages | sed 's/^/- /'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: artifacts/packages/*.nupkg
+          retention-days: 14
+
+  push:
+    name: Push to nuget.org
+    needs: pack
+    if: ${{ !inputs.pack-only }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: nuget
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: packages
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: nuget.org login (trusted publishing)
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      - name: Push
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push "packages/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
