@@ -17,7 +17,7 @@
 
   <ItemGroup>
     <!-- MAUI NT (MAUI, the drawn handlers, the host); applications reference it too. -->
-    <PackageReference Include="MAUI-NT" Version="$(MauiNtVersion)" />
+    <PackageReference Include="IceTeaGroup.MAUI-NT" Version="$(MauiNtVersion)" />
     <!-- The engine, from the core/ submodule; the package carries PdfViewer.Core.dll. -->
     <ProjectReference Include="$(PdfViewerCoreRoot)src/PdfViewer.Core/PdfViewer.Core.csproj" />
   </ItemGroup>
@@ -33,7 +33,7 @@
   -->
   <PropertyGroup>
     <Description>A PDF viewer control for MAUI-NT on PDFium: toolbar with modes, thumbnails, outline, attachments, comments, search, form filling, annotations, signatures and redaction. Linux, Windows, macOS, Android and iOS.</Description>
-    <!-- The MAUI-NT dependency of the package: the lowest version, floating to newer ones. -->
+    <!-- The IceTeaGroup.MAUI-NT dependency of the package: the lowest version, floating to newer ones. -->
     <MauiNtPackageVersion Condition="'$(MauiNtPackageVersion)' == ''">0.1.0-ci.1</MauiNtPackageVersion>
     <NuspecFile>MauiNt.PdfViewer.nuspec</NuspecFile>
     <NuspecProperties>version=$(Version);config=$(Configuration);pdfium=$(PdfiumVersion);mauint=$(MauiNtPackageVersion);authors=$(Authors);description=$(Description);copyright=$(Copyright);projectUrl=$(PackageProjectUrl);repositoryUrl=$(RepositoryUrl);tags=$(PackageTags.Replace(';', ' '))</NuspecProperties>

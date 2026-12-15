@@ -131,9 +131,12 @@ PdfPage.GetText, PdfPage.AddMarkup, PdfPage.Redact, PdfDocument.Save...
 
 ## Building
 
-The library references the MAUI-NT package (`MauiNtVersion`, default the newest). NuGet.config takes it from the local
-feed of a MAUI NT checkout next to this one (../MAUI-NT/artifacts/packages/NT); to use a release from nuget.org instead, add `MAUI-NT` to the nuget.org
+The library references the IceTeaGroup.MAUI-NT package (`MauiNtVersion`, default the newest). NuGet.config takes it from the local
+feed of a MAUI NT checkout next to this one (../MAUI-NT/artifacts/packages/NT); to use a release from nuget.org instead, add `IceTeaGroup.MAUI-NT` to the nuget.org
 mapping in NuGet.config.
+
+The packages are published under the IceTeaGroup.* prefix on nuget.org: this control is IceTeaGroup.MAUI-NT.PdfViewer
+(formerly MauiNt.PdfViewer) and depends on IceTeaGroup.MAUI-NT (formerly MAUI-NT).
 
 ```bash
 git clone https://github.com/iceteagroup/MAUI-NT
@@ -145,7 +148,7 @@ cd MAUI-NT.PdfViewer
 dotnet test core/tests/PdfViewer.Tests        # the engine and the view controller (34 tests)
 tools/snapshot.sh                             # the demo, headless: drives the viewer, checks, writes PNGs
 dotnet run --project samples/PdfViewerDemo [file.pdf]
-dotnet pack src/MauiNt.PdfViewer -c Release   # the package (MauiNt.PdfViewer.nuspec)
+dotnet pack src/MauiNt.PdfViewer -c Release   # the package IceTeaGroup.MAUI-NT.PdfViewer (MauiNt.PdfViewer.nuspec)
 ```
 
 The engine is the core/ submodule: clone with --recursive, or run git submodule update --init in an existing checkout.
@@ -166,7 +169,7 @@ MAUI-NT.PdfViewer.slnx holds the library, the engine and its tests, and the demo
 | src/MauiNt.PdfViewer | The control: PdfViewer (its chrome in PdfViewer.Chrome.cs), PdfPageView, the sidebar, the search and comments panels, the page navigator, the dialogs |
 | src/MauiNt.PdfViewer/Chrome | The drawn chrome: bars and their items, the zoom slider, lists, the text field, the painter |
 | samples/PdfViewerDemo | A window with the viewer; PDFVIEWER_SNAPSHOTS=&lt;folder&gt; with MAUINT_PLATFORM=headless runs the checks |
-| src/MauiNt.PdfViewer/MauiNt.PdfViewer.nuspec | The package: the control, PdfViewer.Core.dll, MAUI-NT and a PDFium dependency group per platform |
+| src/MauiNt.PdfViewer/MauiNt.PdfViewer.nuspec | The package: the control, PdfViewer.Core.dll, IceTeaGroup.MAUI-NT and a PDFium dependency group per platform |
 
 ## Status
 

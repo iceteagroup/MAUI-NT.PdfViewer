@@ -15,7 +15,7 @@
     <ApplicationTitle>PDF Viewer</ApplicationTitle>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="MAUI-NT" Version="$(MauiNtVersion)" />
+    <PackageReference Include="IceTeaGroup.MAUI-NT" Version="$(MauiNtVersion)" />
     <ProjectReference Include="../../src/MauiNt.PdfViewer/MauiNt.PdfViewer.csproj" />
   </ItemGroup>
   <ItemGroup>

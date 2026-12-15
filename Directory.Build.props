@@ -8,7 +8,7 @@
     <RepoRoot>$(MSBuildThisFileDirectory)</RepoRoot>
     <!-- The engine: the core/ submodule (PdfViewer-NT.Core). -->
     <PdfViewerCoreRoot>$(MSBuildThisFileDirectory)core/</PdfViewerCoreRoot>
-    <!-- The MAUI-NT package: the newest one, from the local feed (NuGet.config). -->
+    <!-- The IceTeaGroup.MAUI-NT package: the newest one, from the local feed (NuGet.config). -->
     <MauiNtVersion Condition="'$(MauiNtVersion)' == ''">*-*</MauiNtVersion>
     <Version>1.0.0-preview.1</Version>
     <Authors>Gianluca Pivato, Ice Tea Group</Authors>

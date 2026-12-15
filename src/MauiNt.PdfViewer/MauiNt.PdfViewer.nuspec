@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
 <!--
-  The MauiNt.PdfViewer package: the control and the engine (PdfViewer.Core.dll, from the core/ submodule), for .NET 11
+  The IceTeaGroup.MAUI-NT.PdfViewer package: the control and the engine (PdfViewer.Core.dll, from the core/ submodule), for .NET 11
   and .NET 10 (the target frameworks of MAUI NT's libraries). `dotnet pack` builds the project and fills the tokens from
   the project (MauiNt.PdfViewer.csproj, NuspecProperties).
-  It depends on MAUI-NT (the lowest version it was built with, floating to newer ones). A dependency group per platform
+  It depends on IceTeaGroup.MAUI-NT (the lowest version it was built with, floating to newer ones). A dependency group per platform
   gives each application the PDFium build of its platform: an Android application must not get bblanchon.PDFium.Linux
   (Android's runtime identifiers fall back to Linux ones), and the iOS framework is embedded by
-  buildTransitive/MauiNt.PdfViewer.targets (core/build/PdfViewer.Pdfium.iOS.targets). lib/net11.0 serves the Android
+  buildTransitive/IceTeaGroup.MAUI-NT.PdfViewer.targets (core/build/PdfViewer.Pdfium.iOS.targets). lib/net11.0 serves the Android
   and iOS applications too (NU5128 is expected).
 -->
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata minClientVersion="5.0">
-    <id>MauiNt.PdfViewer</id>
+    <id>IceTeaGroup.MAUI-NT.PdfViewer</id>
     <version>$version$</version>
-    <title>MauiNt.PdfViewer</title>
+    <title>IceTeaGroup.MAUI-NT.PdfViewer</title>
     <authors>$authors$</authors>
     <description>$description$</description>
     <copyright>$copyright$</copyright>
@@ -27,25 +27,25 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <dependencies>
       <group targetFramework="net11.0">
-        <dependency id="MAUI-NT" version="$mauint$" />
+        <dependency id="IceTeaGroup.MAUI-NT" version="$mauint$" />
         <dependency id="bblanchon.PDFium.Win32" version="$pdfium$" exclude="Build,Analyzers" />
         <dependency id="bblanchon.PDFium.Linux" version="$pdfium$" exclude="Build,Analyzers" />
         <dependency id="bblanchon.PDFium.macOS" version="$pdfium$" exclude="Build,Analyzers" />
       </group>
       <group targetFramework="net10.0">
-        <dependency id="MAUI-NT" version="$mauint$" />
+        <dependency id="IceTeaGroup.MAUI-NT" version="$mauint$" />
         <dependency id="bblanchon.PDFium.Win32" version="$pdfium$" exclude="Build,Analyzers" />
         <dependency id="bblanchon.PDFium.Linux" version="$pdfium$" exclude="Build,Analyzers" />
         <dependency id="bblanchon.PDFium.macOS" version="$pdfium$" exclude="Build,Analyzers" />
       </group>
       <group targetFramework="net11.0-android36.0">
-        <dependency id="MAUI-NT" version="$mauint$" />
+        <dependency id="IceTeaGroup.MAUI-NT" version="$mauint$" />
         <!-- Its build files (for the old MonoAndroid) would add the ABIs a second time (XA4301). -->
         <dependency id="bblanchon.PDFium.Android" version="$pdfium$" exclude="Build,BuildTransitive,Analyzers" />
       </group>
       <group targetFramework="net11.0-ios26.0">
-        <dependency id="MAUI-NT" version="$mauint$" />
-        <!-- Restored only: buildTransitive/MauiNt.PdfViewer.targets embeds the framework of the RID. -->
+        <dependency id="IceTeaGroup.MAUI-NT" version="$mauint$" />
+        <!-- Restored only: buildTransitive/IceTeaGroup.MAUI-NT.PdfViewer.targets embeds the framework of the RID. -->
         <dependency id="bblanchon.PDFium.iOS" version="$pdfium$" exclude="All" />
       </group>
     </dependencies>
@@ -63,9 +63,9 @@
     <file src="bin/$config$/net10.0/MauiNt.PdfViewer.xml" target="lib/net10.0" />
     <file src="bin/$config$/net10.0/PdfViewer.Core.dll" target="lib/net10.0" />
     <file src="bin/$config$/net10.0/PdfViewer.Core.xml" target="lib/net10.0" />
-    <file src="../../core/build/PdfViewer.Pdfium.props" target="buildTransitive/MauiNt.PdfViewer.props" />
-    <file src="../../core/build/PdfViewer.Pdfium.iOS.targets" target="buildTransitive/MauiNt.PdfViewer.targets" />
-    <file src="../../core/build/PdfViewer.Pdfium.props" target="build/MauiNt.PdfViewer.props" />
-    <file src="../../core/build/PdfViewer.Pdfium.iOS.targets" target="build/MauiNt.PdfViewer.targets" />
+    <file src="../../core/build/PdfViewer.Pdfium.props" target="buildTransitive/IceTeaGroup.MAUI-NT.PdfViewer.props" />
+    <file src="../../core/build/PdfViewer.Pdfium.iOS.targets" target="buildTransitive/IceTeaGroup.MAUI-NT.PdfViewer.targets" />
+    <file src="../../core/build/PdfViewer.Pdfium.props" target="build/IceTeaGroup.MAUI-NT.PdfViewer.props" />
+    <file src="../../core/build/PdfViewer.Pdfium.iOS.targets" target="build/IceTeaGroup.MAUI-NT.PdfViewer.targets" />
   </files>
 </package>
