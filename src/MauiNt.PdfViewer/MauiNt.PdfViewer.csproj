@@ -8,8 +8,8 @@
     Android, iOS.
   -->
   <PropertyGroup>
-    <!-- The target frameworks of MAUI NT's libraries. -->
-    <TargetFrameworks>net11.0;net10.0</TargetFrameworks>
+    <!-- The target framework of MAUI NT's libraries. -->
+    <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>MauiNt.PdfViewer</RootNamespace>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>

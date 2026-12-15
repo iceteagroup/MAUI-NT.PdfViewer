@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
 <!--
-  The IceTeaGroup.MAUI-NT.PdfViewer package: the control and the engine (PdfViewer.Core.dll, from the core/ submodule), for .NET 11
-  and .NET 10 (the target frameworks of MAUI NT's libraries). `dotnet pack` builds the project and fills the tokens from
+  The IceTeaGroup.MAUI-NT.PdfViewer package: the control and the engine (PdfViewer.Core.dll, from the core/ submodule), for .NET 10
+  (the target framework of MAUI NT's libraries). `dotnet pack` builds the project and fills the tokens from
   the project (MauiNt.PdfViewer.csproj, NuspecProperties).
   It depends on IceTeaGroup.MAUI-NT (the lowest version it was built with, floating to newer ones). A dependency group per platform
   gives each application the PDFium build of its platform: an Android application must not get bblanchon.PDFium.Linux
   (Android's runtime identifiers fall back to Linux ones), and the iOS framework is embedded by
-  buildTransitive/IceTeaGroup.MAUI-NT.PdfViewer.targets (core/build/PdfViewer.Pdfium.iOS.targets). lib/net11.0 serves the Android
+  buildTransitive/IceTeaGroup.MAUI-NT.PdfViewer.targets (core/build/PdfViewer.Pdfium.iOS.targets). lib/net10.0 serves the Android
   and iOS applications too (NU5128 is expected).
 -->
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
@@ -26,24 +26,18 @@
     <tags>$tags$</tags>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <dependencies>
-      <group targetFramework="net11.0">
-        <dependency id="IceTeaGroup.MAUI-NT" version="$mauint$" />
-        <dependency id="bblanchon.PDFium.Win32" version="$pdfium$" exclude="Build,Analyzers" />
-        <dependency id="bblanchon.PDFium.Linux" version="$pdfium$" exclude="Build,Analyzers" />
-        <dependency id="bblanchon.PDFium.macOS" version="$pdfium$" exclude="Build,Analyzers" />
-      </group>
       <group targetFramework="net10.0">
         <dependency id="IceTeaGroup.MAUI-NT" version="$mauint$" />
         <dependency id="bblanchon.PDFium.Win32" version="$pdfium$" exclude="Build,Analyzers" />
         <dependency id="bblanchon.PDFium.Linux" version="$pdfium$" exclude="Build,Analyzers" />
         <dependency id="bblanchon.PDFium.macOS" version="$pdfium$" exclude="Build,Analyzers" />
       </group>
-      <group targetFramework="net11.0-android36.0">
+      <group targetFramework="net10.0-android36.0">
         <dependency id="IceTeaGroup.MAUI-NT" version="$mauint$" />
         <!-- Its build files (for the old MonoAndroid) would add the ABIs a second time (XA4301). -->
         <dependency id="bblanchon.PDFium.Android" version="$pdfium$" exclude="Build,BuildTransitive,Analyzers" />
       </group>
-      <group targetFramework="net11.0-ios26.0">
+      <group targetFramework="net10.0-ios26.0">
         <dependency id="IceTeaGroup.MAUI-NT" version="$mauint$" />
         <!-- Restored only: buildTransitive/IceTeaGroup.MAUI-NT.PdfViewer.targets embeds the framework of the RID. -->
         <dependency id="bblanchon.PDFium.iOS" version="$pdfium$" exclude="All" />
@@ -55,10 +49,6 @@
     <file src="$readme$" target="README.md" />
     <file src="../../docs/images/package-icon.png" target="package-icon.png" />
     <file src="../../THIRD-PARTY-NOTICES.md" target="THIRD-PARTY-NOTICES.md" />
-    <file src="bin/$config$/net11.0/MauiNt.PdfViewer.dll" target="lib/net11.0" />
-    <file src="bin/$config$/net11.0/MauiNt.PdfViewer.xml" target="lib/net11.0" />
-    <file src="bin/$config$/net11.0/PdfViewer.Core.dll" target="lib/net11.0" />
-    <file src="bin/$config$/net11.0/PdfViewer.Core.xml" target="lib/net11.0" />
     <file src="bin/$config$/net10.0/MauiNt.PdfViewer.dll" target="lib/net10.0" />
     <file src="bin/$config$/net10.0/MauiNt.PdfViewer.xml" target="lib/net10.0" />
     <file src="bin/$config$/net10.0/PdfViewer.Core.dll" target="lib/net10.0" />

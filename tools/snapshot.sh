@@ -8,5 +8,5 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 out="${1:-$root/artifacts/snapshots}"
 dotnet build "$root/samples/PdfViewerDemo" -c Debug -v:q -nologo
-dll="$root/samples/PdfViewerDemo/bin/Debug/net11.0/PdfViewerDemo.dll"
+dll="$root/samples/PdfViewerDemo/bin/Debug/net10.0/PdfViewerDemo.dll"
 MAUINT_PLATFORM=headless PDFVIEWER_SNAPSHOTS="$out" dotnet "$dll"

@@ -56,11 +56,10 @@ jobs:
         with:
           submodules: true
 
-      # The library targets net11.0 and net10.0 (global.json: the .NET 11 SDK).
+      # The library targets net10.0, as MAUI NT does (global.json: the .NET 10 SDK).
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json
-          dotnet-version: 10.0.x
 
       # A tag push has no inputs: the version is the tag without its leading v. Later steps read it from GITHUB_ENV.
       - name: Check the version
