@@ -1,3 +1,7 @@
+<p align="center">
+<a href="https://maui-nt.org"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/banner/banner-dark.svg"><img src="docs/images/banner/banner-light.svg" alt="MAUI-NT.PdfViewer: PDF in your MAUI app. View, sign, redact. Built on PDFium." width="100%"></picture></a>
+</p>
+
 # MAUI-NT.PdfViewer
 
 A PDF viewer control for [MAUI-NT](https://github.com/iceteagroup/MAUI-NT) (.NET MAUI on every platform, every control

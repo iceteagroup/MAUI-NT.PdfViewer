@@ -1,3 +1,5 @@
+[![MAUI-NT.PdfViewer: PDF in your MAUI app. View, sign, redact. Built on PDFium.](https://raw.githubusercontent.com/iceteagroup/MAUI-NT.PdfViewer/main/docs/images/banner/banner-dark.svg)](https://maui-nt.org)
+
 # MauiNt.PdfViewer
 
 **A modern PDF viewer and editor control for [MAUI-NT](https://github.com/iceteagroup/MAUI-NT): one MAUI control,
